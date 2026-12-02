@@ -23,10 +23,11 @@ Figures are floors from the [published record](https://andrewwilkinson.io/metric
 
 ## Open source
 
-- **[HyperGrok](https://github.com/galleonlabs/hypergrok-trading-desk#try-it-now-no-keys)** opens a Hyperliquid desk with a live market snapshot. You can try it without a wallet. · **<!-- v:stars:galleonlabs/hypergrok-trading-desk -->641<!-- /v:stars:galleonlabs/hypergrok-trading-desk --> stars**
-- **[crypto-defi-skills](https://github.com/galleonlabs/crypto-defi-skills#start-with-one-skill)** gives your existing agent one job, like checking how far an Aave position is from liquidation.
-- **[Boomkin](https://github.com/galleonlabs/boomkin#first-useful-task)** keeps the question, sources and findings together in a local Hermes research desk.
-- **[astack](https://github.com/ADWilkinson/astack)**: the agent skills I use to take product work from context to a review-ready PR.
+- **[HyperGrok](https://andrewwilkinson.io/tools/hypergrok/)** opens a Hyperliquid desk with a live market snapshot. You can try it without a wallet. · **<!-- v:stars:galleonlabs/hypergrok-trading-desk -->641<!-- /v:stars:galleonlabs/hypergrok-trading-desk --> stars**
+- **[crypto-defi-skills](https://andrewwilkinson.io/tools/crypto-defi-skills/)** gives your existing agent one job, like checking how far an Aave position is from liquidation.
+- **[Boomkin](https://andrewwilkinson.io/tools/boomkin/)** helps Claude Code, Codex and Grok Build answer DeFi questions with dated sources, from exchange prices to the fees a wallet paid.
+- **[astack](https://andrewwilkinson.io/tools/astack/)** is the set of agent skills I use to take product work from context to a review-ready PR.
+- **[Peerboop](https://andrewwilkinson.io/tools/peerboop/)** compares public Peer offers in Grok for the amount and currency you want to trade.
 
 I maintain these through Galleon Labs. [Sponsor my open-source work](https://github.com/sponsors/ADWilkinson) to help cover release testing and updates when protocols change.
 

@@ -23,7 +23,7 @@ Figures are floors from the [published record](https://andrewwilkinson.io/metric
 
 ## Open source
 
-- **[HyperGrok](https://andrewwilkinson.io/tools/hypergrok/)** opens a Hyperliquid desk with a live market snapshot. You can try it without a wallet. · **<!-- v:stars:galleonlabs/hypergrok-trading-desk -->657<!-- /v:stars:galleonlabs/hypergrok-trading-desk --> stars**
+- **[HyperGrok](https://andrewwilkinson.io/tools/hypergrok/)** opens a Hyperliquid desk with a live market snapshot. You can try it without a wallet. · **<!-- v:stars:galleonlabs/hypergrok-trading-desk -->668<!-- /v:stars:galleonlabs/hypergrok-trading-desk --> stars**
 - **[crypto-defi-skills](https://andrewwilkinson.io/tools/crypto-defi-skills/)** gives your existing agent one job, like checking how far an Aave position is from liquidation.
 - **[Boomkin](https://andrewwilkinson.io/tools/boomkin/)** helps Claude Code, Codex and Grok Build answer DeFi questions with dated sources, from exchange prices to the fees a wallet paid.
 - **[astack](https://andrewwilkinson.io/tools/astack/)** is the set of agent skills I use to take product work from context to a review-ready PR.

@@ -3,7 +3,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/voyage-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/voyage-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/voyage-wide-dark.svg">
-  <img src="assets/voyage-wide-light.svg" width="100%" alt="Andrew Wilkinson. I build products, and the agents that run them. An engraved galleon under way, its wake drawn from 74 ship records and 5,854 commits from the last 180 days, one lane per project.">
+  <img src="assets/voyage-wide-light.svg" width="100%" alt="Andrew Wilkinson. I build products, and the agents that run them. An engraved galleon under way, its wake drawn from 74 ship records and 4,356 commits from the last 180 days, one lane per project.">
 </picture>
 <!-- /v:hero -->
 
@@ -23,7 +23,7 @@ Figures are floors from the [published record](https://andrewwilkinson.io/metric
 
 ## Open source
 
-- **[HyperGrok](https://andrewwilkinson.io/tools/hypergrok/)** opens a Hyperliquid desk with a live market snapshot. You can try it without a wallet. · **<!-- v:stars:galleonlabs/hypergrok-trading-desk -->672<!-- /v:stars:galleonlabs/hypergrok-trading-desk --> stars**
+- **[HyperGrok](https://andrewwilkinson.io/tools/hypergrok/)** opens a Hyperliquid desk with a live market snapshot. You can try it without a wallet. · **<!-- v:stars:galleonlabs/hypergrok-trading-desk -->682<!-- /v:stars:galleonlabs/hypergrok-trading-desk --> stars**
 - **[crypto-defi-skills](https://andrewwilkinson.io/tools/crypto-defi-skills/)** gives your existing agent one job, like checking how far an Aave position is from liquidation.
 - **[Boomkin](https://andrewwilkinson.io/tools/boomkin/)** helps Claude Code, Codex and Grok Build answer DeFi questions with dated sources, from exchange prices to the fees a wallet paid.
 - **[astack](https://andrewwilkinson.io/tools/astack/)** is the set of agent skills I use to take product work from context to a review-ready PR.

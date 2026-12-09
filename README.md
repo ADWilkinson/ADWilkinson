@@ -3,7 +3,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/voyage-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/voyage-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/voyage-wide-dark.svg">
-  <img src="assets/voyage-wide-light.svg" width="100%" alt="Andrew Wilkinson. I build products, and the agents that run them. An engraved galleon under way, its wake drawn from 74 ship records and 4,356 commits from the last 180 days, one lane per project.">
+  <img src="assets/voyage-wide-light.svg" width="100%" alt="Andrew Wilkinson. I build products, and the agents that run them. An engraved galleon under way, its wake drawn from 81 ship records and 4,455 commits from the last 180 days, one lane per project.">
 </picture>
 <!-- /v:hero -->
 
@@ -14,7 +14,7 @@ I build products at [Peer](https://peer.xyz) and run [Galleon Labs](https://andr
 ## In the hold
 
 - **[USDCtoFiat](https://usdctofiat.xyz)** is the main Galleon product: cash out USDC to a bank or payment app.<br>**<!-- v:fig:usdctofiat-deposited -->$610k+<!-- /v:fig:usdctofiat-deposited -->** deposited through the app, as of <!-- v:asof:usdctofiat-deposited -->Nov 2026<!-- /v:asof:usdctofiat-deposited -->
-- **[Peerlytics](https://peerlytics.xyz)** supplies its rate and liquidity data, with an independent ZKP2P explorer.<br>**<!-- v:fig:peerlytics-indexed -->$36M+<!-- /v:fig:peerlytics-indexed -->** in protocol deposits indexed, as of <!-- v:asof:peerlytics-indexed -->Nov 2026<!-- /v:asof:peerlytics-indexed -->
+- **[Peerlytics](https://peerlytics.xyz)** supplies its rate and liquidity data, with an independent ZKP2P explorer.<br>**<!-- v:fig:peerlytics-indexed -->$37M+<!-- /v:fig:peerlytics-indexed -->** in protocol deposits indexed, as of <!-- v:asof:peerlytics-indexed -->Dec 2026<!-- /v:asof:peerlytics-indexed -->
 - **[tokensto.cash](https://tokensto.cash)** lets you sell spare AI model capacity for USDC.<br>**<!-- v:fig:tokenstocash-tokens -->814M+<!-- /v:fig:tokenstocash-tokens -->** tokens sold, as of <!-- v:asof:tokenstocash-tokens -->Oct 2026<!-- /v:asof:tokenstocash-tokens -->
 - **[Lettance](https://lettance.com)**: landlord compliance tools for England.
 - **Know**: neighbourhood guides to [Fulham](https://knowfulham.com), [Chelsea](https://knowchelsea.com) and [Notting Hill](https://knownottinghill.com).
@@ -23,7 +23,7 @@ Figures are floors from the [published record](https://andrewwilkinson.io/metric
 
 ## Open source
 
-- **[HyperGrok](https://andrewwilkinson.io/tools/hypergrok/)** opens a Hyperliquid desk with a live market snapshot. You can try it without a wallet. · **<!-- v:stars:galleonlabs/hypergrok-trading-desk -->682<!-- /v:stars:galleonlabs/hypergrok-trading-desk --> stars**
+- **[HyperGrok](https://andrewwilkinson.io/tools/hypergrok/)** opens a Hyperliquid desk with a live market snapshot. You can try it without a wallet. · **<!-- v:stars:galleonlabs/hypergrok-trading-desk -->683<!-- /v:stars:galleonlabs/hypergrok-trading-desk --> stars**
 - **[crypto-defi-skills](https://andrewwilkinson.io/tools/crypto-defi-skills/)** gives your existing agent one job, like checking how far an Aave position is from liquidation.
 - **[Boomkin](https://andrewwilkinson.io/tools/boomkin/)** helps Claude Code, Codex and Grok Build answer DeFi questions with dated sources, from exchange prices to the fees a wallet paid.
 - **[astack](https://andrewwilkinson.io/tools/astack/)** is the set of agent skills I use to take product work from context to a review-ready PR.
@@ -34,11 +34,11 @@ I maintain these through Galleon Labs. [Sponsor my open-source work](https://git
 ## Latest ships
 
 <!-- v:log -->
-- `26 Nov 2026` [astack 0.14.1](<https://github.com/ADWilkinson/astack/releases/tag/v0.14.1>)
-- `22 Nov 2026` [astack 0.13.1 and 0.14.0](<https://github.com/ADWilkinson/astack/releases/tag/v0.14.0>)
-- `22 Nov 2026` [Boomkin 0.13.9 and 0.14.0](<https://github.com/galleonlabs/boomkin/releases/tag/v0.14.0>)
-- `22 Nov 2026` [crypto-defi-skills: 3 packs updated](<https://github.com/galleonlabs/crypto-defi-skills/releases/tag/galleon-defi-data-skills%400.8.0>)
-- `22 Nov 2026` [HyperGrok 1.9.1 and 1.10.0](<https://github.com/galleonlabs/hypergrok-trading-desk/releases/tag/v1.10.0>)
+- `9 Dec 2026` [astack 0.16.2 and 0.16.3](<https://github.com/ADWilkinson/astack/releases/tag/v0.16.3>)
+- `6 Dec 2026` [astack 0.16.0 and 0.16.1](<https://github.com/ADWilkinson/astack/releases/tag/v0.16.1>)
+- `2 Dec 2026` [astack 0.15.0 and 0.15.1](<https://github.com/ADWilkinson/astack/releases/tag/v0.15.1>)
+- `2 Dec 2026` [Boomkin 0.15.0 to 0.15.2](<https://github.com/galleonlabs/boomkin/releases/tag/v0.15.2>)
+- `2 Dec 2026` [crypto-defi-skills: 2 packs updated](<https://github.com/galleonlabs/crypto-defi-skills/releases/tag/galleon-defi-routing-skills%400.5.2>)
 <!-- /v:log -->
 
 [The full log](https://andrewwilkinson.io/ships/)

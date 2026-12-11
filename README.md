@@ -3,7 +3,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/voyage-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/voyage-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/voyage-wide-dark.svg">
-  <img src="assets/voyage-wide-light.svg" width="100%" alt="Andrew Wilkinson. I build products, and the agents that run them. An engraved galleon under way, its wake drawn from 81 ship records and 4,471 commits from the last 180 days, one lane per project.">
+  <img src="assets/voyage-wide-light.svg" width="100%" alt="Andrew Wilkinson. I build products, and the agents that run them. An engraved galleon under way, its wake drawn from 62 ship records and 4,375 commits from the last 180 days, one lane per project.">
 </picture>
 <!-- /v:hero -->
 
@@ -23,22 +23,21 @@ Figures are floors from the [published record](https://andrewwilkinson.io/metric
 
 ## Open source
 
-- **[HyperGrok](https://andrewwilkinson.io/tools/hypergrok/)** opens a Hyperliquid desk with a live market snapshot. You can try it without a wallet. · **<!-- v:stars:galleonlabs/hypergrok-trading-desk -->688<!-- /v:stars:galleonlabs/hypergrok-trading-desk --> stars**
+- **[HyperGrok](https://andrewwilkinson.io/tools/hypergrok/)** opens a Hyperliquid desk with a live market snapshot. You can try it without a wallet. · **<!-- v:stars:galleonlabs/hypergrok-trading-desk -->691<!-- /v:stars:galleonlabs/hypergrok-trading-desk --> stars**
 - **[crypto-defi-skills](https://andrewwilkinson.io/tools/crypto-defi-skills/)** gives your existing agent one job, like checking how far an Aave position is from liquidation.
-- **[Boomkin](https://andrewwilkinson.io/tools/boomkin/)** helps Claude Code, Codex and Grok Build answer DeFi questions with dated sources, from exchange prices to the fees a wallet paid.
 - **[astack](https://andrewwilkinson.io/tools/astack/)** is the set of agent skills I use to take product work from context to a review-ready PR.
-- **[Peerboop](https://andrewwilkinson.io/tools/peerboop/)** compares public Peer offers in Grok for the amount and currency you want to trade.
+- **[Peerboop](https://github.com/ADWilkinson/peerboop)** compares public Peer offers in Grok for the amount and currency you want to trade.
 
 I maintain these through Galleon Labs. [Sponsor my open-source work](https://github.com/sponsors/ADWilkinson) to help cover release testing and updates when protocols change.
 
 ## Latest ships
 
 <!-- v:log -->
+- `10 Dec 2026` [HyperGrok passed 650 GitHub stars](<https://github.com/galleonlabs/hypergrok-trading-desk>)
+- `10 Dec 2026` [Peerlytics passed $37M in protocol deposits indexed](<https://peerlytics.xyz>)
 - `9 Dec 2026` [astack 0.16.2 and 0.16.3](<https://github.com/ADWilkinson/astack/releases/tag/v0.16.3>)
 - `6 Dec 2026` [astack 0.16.0 and 0.16.1](<https://github.com/ADWilkinson/astack/releases/tag/v0.16.1>)
 - `2 Dec 2026` [astack 0.15.0 and 0.15.1](<https://github.com/ADWilkinson/astack/releases/tag/v0.15.1>)
-- `2 Dec 2026` [Boomkin 0.15.0 to 0.15.2](<https://github.com/galleonlabs/boomkin/releases/tag/v0.15.2>)
-- `2 Dec 2026` [crypto-defi-skills: 2 packs updated](<https://github.com/galleonlabs/crypto-defi-skills/releases/tag/galleon-defi-routing-skills%400.5.2>)
 <!-- /v:log -->
 
 [The full log](https://andrewwilkinson.io/ships/)

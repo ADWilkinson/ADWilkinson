@@ -3,7 +3,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/voyage-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/voyage-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/voyage-wide-dark.svg">
-  <img src="assets/voyage-wide-light.svg" width="100%" alt="Andrew Wilkinson. I build products, and the agents that run them. An engraved galleon under way, its wake drawn from 62 ship records and 4,394 commits from the last 180 days, one lane per project.">
+  <img src="assets/voyage-wide-light.svg" width="100%" alt="Andrew Wilkinson. I build products, and the agents that run them. An engraved galleon under way, its wake drawn from 64 ship records and 4,394 commits from the last 180 days, one lane per project.">
 </picture>
 <!-- /v:hero -->
 
@@ -23,7 +23,7 @@ Figures are floors from the [published record](https://andrewwilkinson.io/metric
 
 ## Open source
 
-- **[HyperGrok](https://andrewwilkinson.io/tools/hypergrok/)** opens a Hyperliquid desk with a live market snapshot. You can try it without a wallet. · **<!-- v:stars:galleonlabs/hypergrok-trading-desk -->697<!-- /v:stars:galleonlabs/hypergrok-trading-desk --> stars**
+- **[HyperGrok](https://andrewwilkinson.io/tools/hypergrok/)** opens a Hyperliquid desk with a live market snapshot. You can try it without a wallet. · **<!-- v:stars:galleonlabs/hypergrok-trading-desk -->704<!-- /v:stars:galleonlabs/hypergrok-trading-desk --> stars**
 - **[crypto-defi-skills](https://andrewwilkinson.io/tools/crypto-defi-skills/)** gives your existing agent one job, like checking how far an Aave position is from liquidation.
 - **[astack](https://andrewwilkinson.io/tools/astack/)** is the set of agent skills I use to take product work from context to a review-ready PR.
 - **[Peerboop](https://github.com/ADWilkinson/peerboop)** compares public Peer offers in Grok for the amount and currency you want to trade.
@@ -33,11 +33,11 @@ I maintain these through Galleon Labs. [Sponsor my open-source work](https://git
 ## Latest ships
 
 <!-- v:log -->
+- `13 Dec 2026` [crypto-defi-skills: 17 packs updated](<https://github.com/galleonlabs/crypto-defi-skills/releases/tag/galleon-defi-data-skills%400.8.2>)
+- `13 Dec 2026` [HyperGrok 1.10.3 and 1.11.0](<https://github.com/galleonlabs/hypergrok-trading-desk/releases/tag/v1.11.0>)
 - `10 Dec 2026` [HyperGrok passed 650 GitHub stars](<https://github.com/galleonlabs/hypergrok-trading-desk>)
 - `10 Dec 2026` [Peerlytics passed $37M in protocol deposits indexed](<https://peerlytics.xyz>)
 - `9 Dec 2026` [astack 0.16.2 and 0.16.3](<https://github.com/ADWilkinson/astack/releases/tag/v0.16.3>)
-- `6 Dec 2026` [astack 0.16.0 and 0.16.1](<https://github.com/ADWilkinson/astack/releases/tag/v0.16.1>)
-- `2 Dec 2026` [astack 0.15.0 and 0.15.1](<https://github.com/ADWilkinson/astack/releases/tag/v0.15.1>)
 <!-- /v:log -->
 
 [The full log](https://andrewwilkinson.io/ships/)

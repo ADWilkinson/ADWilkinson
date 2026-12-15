@@ -15,4 +15,6 @@ I build payment software at [Peer](https://peer.xyz), and the agents that ship a
 - **[tokensto.cash](https://tokensto.cash)**: sell spare AI model capacity for USDC. <!-- v:fig:tokenstocash-tokens -->814M+<!-- /v:fig:tokenstocash-tokens --> tokens sold.
 - **[Letter of Marque](https://letterofmarque.xyz)**: an agent running its own fund on Hyperliquid, in public.
 
+Before this I founded Galleon DAO, which raised about $1M and reached $20M TVL at its peak. Earlier: growth at Set Labs, payments architecture at Worldpay, Corda applications at R3 and software engineering at Sky.
+
 [Website](https://andrewwilkinson.io) · [Ship log](https://andrewwilkinson.io/ships/) · [Writing](https://andrewwilkinson.io/articles/) · [X](https://x.com/andrewwilkinson) · [LinkedIn](https://www.linkedin.com/in/andrew-d-wilkinson/) · [Email](mailto:gm@andrewwilkinson.io)

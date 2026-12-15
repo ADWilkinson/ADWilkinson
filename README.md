@@ -7,7 +7,7 @@
 </picture>
 <!-- /v:hero -->
 
-I build payment software at [Peer](https://peer.xyz) and run [Galleon Labs](https://github.com/galleonlabs) in London.
+I build payment software at [Peer](https://peer.xyz), and the agents that ship and watch it. I run [Galleon Labs](https://github.com/galleonlabs) in London.
 
 - **[astack](https://andrewwilkinson.io/tools/astack/)**: how I teach agents to design, test and ship.
 - **[HyperGrok](https://andrewwilkinson.io/tools/hypergrok/)**: research a Hyperliquid trade and check the risk. <!-- v:stars:galleonlabs/hypergrok-trading-desk -->726<!-- /v:stars:galleonlabs/hypergrok-trading-desk --> stars.

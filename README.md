@@ -3,7 +3,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/voyage-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/voyage-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/voyage-wide-dark.svg">
-  <img src="assets/voyage-wide-light.svg" width="100%" alt="Andrew Wilkinson. I build payments at Peer. I run Galleon Labs in London. An engraved galleon under way, its wake drawn from 69 ship records and 2,440 Galleon Labs commits from the last 180 days, one lane per project.">
+  <img src="assets/voyage-wide-light.svg" width="100%" alt="Andrew Wilkinson. I build payments at Peer. I run Galleon Labs in London. An engraved galleon under way, its wake drawn from 69 ship records and 2,440 Galleon Labs commits from the last 180 days, one lane per project. Latest ship · 20 Dec 2026 · crypto-defi-skills: 16 packs updated.">
 </picture>
 <!-- /v:hero -->
 

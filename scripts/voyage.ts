@@ -408,7 +408,7 @@ async function main() {
     rail: [
       { label: `Latest ship · ${date(latest.date, false)}`, value: latest.title },
       { label: 'Ship log', value: `${count(mine.length)} ships since ${date(start)}` },
-      { label: 'Commits, 180 days', value: count(commits) },
+      { label: 'Labs commits, 180 days', value: count(commits) },
     ],
   }
   const alt = CONFIG.alt.replace('{ships}', count(mine.length)).replace('{commits}', count(commits))

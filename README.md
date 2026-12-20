@@ -3,7 +3,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/voyage-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/voyage-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/voyage-wide-dark.svg">
-  <img src="assets/voyage-wide-light.svg" width="100%" alt="Andrew Wilkinson. I build payments at Peer. I run Galleon Labs in London. An engraved galleon under way, its wake drawn from 68 ship records and 2,431 Galleon Labs commits from the last 180 days, one lane per project.">
+  <img src="assets/voyage-wide-light.svg" width="100%" alt="Andrew Wilkinson. I build payments at Peer. I run Galleon Labs in London. An engraved galleon under way, its wake drawn from 68 ship records and 2,438 Galleon Labs commits from the last 180 days, one lane per project.">
 </picture>
 <!-- /v:hero -->
 

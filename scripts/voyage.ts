@@ -406,7 +406,7 @@ async function main() {
   const voyage: Voyage = {
     ships: mine, activity: work, lanes, start, end, commits,
     rail: [
-      { label: 'Latest ship', value: `${latest.title} · ${date(latest.date, false)}` },
+      { label: `Latest ship · ${date(latest.date, false)}`, value: latest.title },
       { label: 'Ship log', value: `${count(mine.length)} ships since ${date(start)}` },
       { label: 'Commits, 180 days', value: count(commits) },
     ],

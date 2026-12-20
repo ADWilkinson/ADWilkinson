@@ -3,18 +3,25 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/voyage-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/voyage-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/voyage-wide-dark.svg">
-  <img src="assets/voyage-wide-light.svg" width="100%" alt="Andrew Wilkinson. I build products, and the agents that run them. An engraved galleon under way, its wake drawn from 67 ship records and 4,460 commits from the last 180 days, one lane per project.">
+  <img src="assets/voyage-wide-light.svg" width="100%" alt="Andrew Wilkinson. I build payments at Peer. I run Galleon Labs in London. An engraved galleon under way, its wake drawn from 68 ship records and 2,431 commits from the last 180 days, one lane per project.">
 </picture>
 <!-- /v:hero -->
 
-I build payment software at [Peer](https://peer.xyz), and the agents that ship and watch it. I run [Galleon Labs](https://github.com/galleonlabs) in London.
+I’m a Senior Product Engineer at [Peer](https://peer.xyz). I built [Davy Jones](https://andrewwilkinson.io/articles/building-davy-jones-intern/) on a spare office server. Today it picks up bug reports in Slack, reviews code and checks what’s live.
 
-- **[astack](https://andrewwilkinson.io/tools/astack/)**: how I teach agents to design, test and ship.
-- **[HyperGrok](https://andrewwilkinson.io/tools/hypergrok/)**: research a Hyperliquid trade and check the risk. <!-- v:stars:galleonlabs/hypergrok-trading-desk -->753<!-- /v:stars:galleonlabs/hypergrok-trading-desk --> stars.
-- **[crypto-defi-skills](https://andrewwilkinson.io/tools/crypto-defi-skills/)**: agent skills for trading, lending and payments.
-- **[tokensto.cash](https://tokensto.cash)**: sell spare AI model capacity for USDC. <!-- v:fig:tokenstocash-tokens -->814M+<!-- /v:fig:tokenstocash-tokens --> tokens sold.
-- **[Letter of Marque](https://letterofmarque.xyz)**: an agent running its own fund on Hyperliquid, in public.
+I run [Galleon Labs](https://github.com/galleonlabs) in London.
 
-Before this I founded Galleon DAO, which raised about $1M and reached $20M TVL at its peak. Earlier: growth at Set Labs, payments architecture at Worldpay, Corda applications at R3 and software engineering at Sky.
+- **[tokensto.cash](https://tokensto.cash/)** lets you sell spare AI tokens for USDC. <!-- v:fig:tokenstocash-tokens -->814M+<!-- /v:fig:tokenstocash-tokens --> tokens sold by <!-- v:asof:tokenstocash-tokens -->Oct 2026<!-- /v:asof:tokenstocash-tokens -->.
+- **Know London** covers local picks for coffee, pubs and walks in [Fulham](https://knowfulham.com/), [Chelsea](https://knowchelsea.com/), [Notting Hill](https://knownottinghill.com/) and [Kensington](https://knowkensington.com/).
+- **[Letter of Marque](https://letterofmarque.xyz/)** is my fund on Hyperliquid. An agent chooses the trades and publishes its reasoning alongside the live book.
+- **[Broadside](https://broadside.fun/)** is my pirate game. Twenty captains, a closing ring and five minutes to be the last ship afloat.
+
+### Open source
+
+- **[astack](https://github.com/ADWilkinson/astack)** is how I get coding agents to test a journey, ship a fix and verify the live release.
+- **[HyperGrok](https://github.com/galleonlabs/hypergrok-trading-desk)** checks ETH funding and order book depth on Hyperliquid without a wallet.
+- **[crypto-defi-skills](https://github.com/galleonlabs/crypto-defi-skills)** lets your agent compare swap quotes, check a loan on Aave or trace a bridge transfer.
+
+I previously founded [Galleon DAO](https://andrewwilkinson.io/articles/crypto-journey/). We raised about $1M. At its peak, the protocol held about $20M.
 
 [Website](https://andrewwilkinson.io) · [Ship log](https://andrewwilkinson.io/ships/) · [Writing](https://andrewwilkinson.io/articles/) · [X](https://x.com/andrewwilkinson) · [LinkedIn](https://www.linkedin.com/in/andrew-d-wilkinson/) · [Email](mailto:gm@andrewwilkinson.io)

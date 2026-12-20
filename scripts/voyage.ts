@@ -215,8 +215,9 @@ const LAYOUTS: Record<'wide' | 'narrow', Layout> = {
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const MONO = 0.6 // JetBrains Mono advance, in em
-const fit = (text: string, size: number, room: number) => {
+const fit = (text: string, size: number, room: number, fallback?: string) => {
   const max = Math.floor(room / (size * MONO))
+  if (text.length > max && fallback && fallback.length <= max) return fallback
   return text.length <= max ? text : `${text.slice(0, Math.max(1, max - 1)).trimEnd()}…`
 }
 
@@ -229,7 +230,7 @@ function random(seed: number) {
 type Voyage = {
   ships: Ship[]; activity: Activity[]; lanes: string[]
   start: string; end: string; commits: number
-  rail: { label: string; value: string }[]
+  rail: { label: string; value: string; fallback?: string }[]
 }
 
 function render(voyage: Voyage, layoutName: 'wide' | 'narrow', themeName: 'dark' | 'light', font: string, alt: string): string {
@@ -318,7 +319,7 @@ function render(voyage: Voyage, layoutName: 'wide' | 'narrow', themeName: 'dark'
     const top = L.rail.stacked ? L.rail.y + 52 + i * (L.rail.label + L.rail.value + 40) : L.rail.y + 40
     const room = L.rail.stacked ? W - 2 * N.x : (L.rail.columns[i + 1] ?? W - N.x) - x - 24
     rail += `<text x="${x}" y="${top}" class="label" font-size="${L.rail.label}">${escape(item.label.toUpperCase())}</text>`
-    rail += `<text x="${x}" y="${top + L.rail.value + 12}" class="value" font-size="${L.rail.value}">${escape(fit(item.value, L.rail.value, room))}</text>`
+    rail += `<text x="${x}" y="${top + L.rail.value + 12}" class="value" font-size="${L.rail.value}">${escape(fit(item.value, L.rail.value, room, item.fallback))}</text>`
   })
 
   const drift = (direction: number, seconds: number) => `{from{transform:translateX(${direction > 0 ? -period : 0}px)}to{transform:translateX(${direction > 0 ? 0 : -period}px)}}`
@@ -402,16 +403,19 @@ async function main() {
   const commits = work.reduce((sum, a) => sum + Object.values(a.days).reduce((x, y) => x + y, 0), 0)
   if (!commits) throw new Error('home page: no commits on the configured lanes')
   const latest = mine[0]!
+  // Keep the whole title in the image description. A long milestone can use its project on the drawing.
+  const shortTitle = latest.title.replace(/: (\d+ packs?) updated$/, ' · $1')
   guardAgainstShrinkage(mine.length)
   const voyage: Voyage = {
     ships: mine, activity: work, lanes, start, end, commits,
     rail: [
-      { label: `Latest ship · ${date(latest.date, false)}`, value: latest.title },
+      { label: `Latest ship · ${date(latest.date, false)}`, value: shortTitle, fallback: latest.project },
       { label: 'Ship log', value: `${count(mine.length)} ships since ${date(start)}` },
       { label: 'Labs commits, 180 days', value: count(commits) },
     ],
   }
   const alt = CONFIG.alt.replace('{ships}', count(mine.length)).replace('{commits}', count(commits))
+    + ` Latest ship · ${date(latest.date)} · ${latest.title}.`
 
   const font = readFileSync(join(ROOT, CONFIG.assets, 'fonts/JetBrainsMono.woff2')).toString('base64')
   const files: Record<string, string> = {}

@@ -6,12 +6,12 @@
  * its home page, the published figures in /metrics.json and public GitHub
  * repository data, then:
  *
- * - renders the engraved galleon and its wake as four SVGs (wide and narrow,
- *   dark and light), one mark per real ship record;
+ * - redraws the words, the latest ship and the four floats around the block
+ *   galleon in four SVGs (wide and narrow, dark and light);
  * - rewrites the `<!-- v:NAME -->...<!-- /v:NAME -->` blocks in the README.
  *
- * The same file runs in ADWilkinson/ADWilkinson and galleonlabs/.github; each
- * repository supplies `scripts/voyage.config.json`. A source that fails to read
+ * `scripts/voyage.config.json` holds the name, lines and lanes. The sea and the
+ * ship come from `scripts/scene.ts`, run by hand. A source that fails to read
  * stops the run without writing, so a bad fetch never blanks the profile.
  *
  *   bun scripts/voyage.ts            fetch, render, rewrite
@@ -19,15 +19,16 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
+import { LAYOUTS, type LayoutName } from './layout.ts'
 
 // ---------------------------------------------------------------- config
 
 type Config = {
-  /** Display name, one word per line in the narrow drawing. */
+  /** Display name, one word per line, drawn in block letters. */
   name: string[]
   /** One or two short lines under the name. */
   lines: string[]
-  /** Projects drawn as lanes, in order from the stern outwards. Omit for every project. */
+  /** Projects whose ships count here. Omit for every project. */
   lanes?: string[]
   /** README to rewrite, relative to the repository root. */
   readme: string
@@ -104,270 +105,94 @@ const date = (iso: string, year = true) => {
 }
 const count = (n: number) => n.toLocaleString('en-GB')
 
-// ---------------------------------------------------------------- the galleon (from andrewwilkinson.io site/ship.ts)
-
-type Op = '+' | '*' | '-'
-type Interval = [number, number]
-const R = (x: number, y: number, w: number, h: number): number[] => [x, y, x + w, y, x + w, y + h, x, y + h]
-const WATERLINE = 136
-const SHIP_TOP = -14
-const PARTS: [Op, number[]][] = [
-  ['+', [14, 104, 44, 110, 196, 114, 238, 98, 228, 124, 206, 150, 56, 150, 26, 136]],
-  ...[70, 98, 126, 154, 182].map((x): [Op, number[]] => ['-', R(x, 120, 12, 8)]),
-  ['+', R(12, 80, 52, 30)], ...[20, 35, 50].map((x): [Op, number[]] => ['-', R(x, 88, 8, 10)]),
-  ['+', R(124, 18, 5, 98)], ['+', R(182, 40, 5, 76)], ['+', R(72, 38, 5, 44)],
-  ['+', [98, 28, 156, 28, 164, 90, 90, 90]],
-  ['+', [160, 50, 208, 50, 213, 98, 157, 98]],
-  ['+', [50, 48, 96, 48, 99, 78, 48, 78]],
-  ['+', [214, 100, 252, 88, 216, 60]],
-  ['+', [224, 100, 254, 82, 256, 87, 229, 106]],
-  ['-', R(90, 57, 76, 4)], ['-', R(156, 72, 60, 4)],
-  ['+', R(114, 10, 25, 9)], ['+', R(125, -10, 3, 22)], ['*', [128, -14, 152, -8, 128, 0]],
-]
-
-function crossings(shape: number[], y: number): Interval[] {
-  const hits: number[] = []
-  for (let i = 0, n = shape.length / 2; i < n; i++) {
-    const j = (i + 1) % n, x1 = shape[2 * i]!, y1 = shape[2 * i + 1]!, x2 = shape[2 * j]!, y2 = shape[2 * j + 1]!
-    if ((y1 <= y && y2 > y) || (y2 <= y && y1 > y)) hits.push(x1 + (y - y1) * (x2 - x1) / (y2 - y1))
-  }
-  hits.sort((a, b) => a - b)
-  const out: Interval[] = []
-  for (let i = 0; i + 1 < hits.length; i += 2) out.push([hits[i]!, hits[i + 1]!])
-  return out
-}
-function union(a: Interval[], b: Interval[]): Interval[] {
-  const out: Interval[] = []
-  for (const s of [...a, ...b].sort((p, q) => p[0] - q[0])) {
-    const last = out[out.length - 1]
-    if (last && s[0] <= last[1]) last[1] = Math.max(last[1], s[1]); else out.push([s[0], s[1]])
-  }
-  return out
-}
-function subtract(a: Interval[], b: Interval[]): Interval[] {
-  let out = a.map(([s, e]): Interval => [s, e])
-  for (const [c, d] of b) out = out.flatMap(([s, e]): Interval[] => d <= s || c >= e ? [[s, e]] : [...(c > s ? [[s, c] as Interval] : []), ...(d < e ? [[d, e] as Interval] : [])])
-  return out
-}
-
-const fx = (n: number) => String(Math.round(n * 10) / 10)
-const bar = (x: number, y: number, w: number, h: number) => `M${fx(x)} ${fx(y)}h${fx(w)}v${fx(h)}h${fx(-w)}z`
-
-/** Engraved ship paths in ship units: ink bars, the ember flag, and a solid backing that hides the sea. */
-function engraveShip() {
-  const pitch = 6, height = 3.6
-  let ink = '', ember = ''
-  for (let y = SHIP_TOP + (pitch - height) / 2; y + height <= WATERLINE + 0.5; y += pitch) {
-    let inkSpans: Interval[] = [], emberSpans: Interval[] = []
-    for (const [op, shape] of PARTS) {
-      const span = crossings(shape, y + height / 2)
-      if (!span.length) continue
-      if (op === '+') { inkSpans = union(inkSpans, span); emberSpans = subtract(emberSpans, span) }
-      else if (op === '*') { emberSpans = union(emberSpans, span); inkSpans = subtract(inkSpans, span) }
-      else { inkSpans = subtract(inkSpans, span); emberSpans = subtract(emberSpans, span) }
-    }
-    for (const [a, b] of inkSpans) if (b - a >= 2) ink += bar(a, y, b - a, height)
-    for (const [a, b] of emberSpans) if (b - a >= 2) ember += bar(a, y, b - a, height)
-  }
-  const backing = PARTS.filter(([op]) => op === '+').map(([, s]) => `M${s.map(fx).join(' ').replace(/^(\S+ \S+)/, '$1L')}z`).join('')
-  return { ink, ember, backing }
-}
-
 // ---------------------------------------------------------------- drawing
 
-type Theme = { ground: string; ink: string; muted: string; line: string; ember: string; sea: string; wake: string }
-const THEMES: Record<'dark' | 'light', Theme> = {
-  // andrewwilkinson.io DESIGN.md: night ground, bone ink, graphite, one ember accent.
-  dark: { ground: '#191d23', ink: '#eee9dd', muted: '#818c9d', line: '#47515f', ember: '#cbaa78', sea: '#818c9d', wake: '#a9b2bf' },
-  // The same engraving printed on bone paper, ember deepened for contrast.
-  light: { ground: '#f3efe6', ink: '#24303b', muted: '#5d6878', line: '#cfc8b8', ember: '#93682a', sea: '#7d8796', wake: '#4f5a69' },
-}
-
-type Layout = {
-  width: number; height: number
-  name: { x: number; y: number; size: number; lead: number; oneLine: boolean }
-  lines: { y: number; size: number; lead: number }
-  ship: { left: number; waterline: number; scale: number }
-  horizon: number
-  wake: { left: number; centreDrop: number; spread: number; lane: number }
-  rail: { y: number; label: number; value: number; columns: number[]; stacked: boolean }
-}
-const LAYOUTS: Record<'wide' | 'narrow', Layout> = {
-  wide: {
-    width: 1200, height: 620,
-    name: { x: 56, y: 116, size: 66, lead: 0, oneLine: true },
-    lines: { y: 170, size: 23, lead: 34 },
-    ship: { left: 742, waterline: 362, scale: 1.58 },
-    horizon: 276,
-    wake: { left: 56, centreDrop: 6, spread: 116, lane: 0 },
-    rail: { y: 516, label: 15, value: 20, columns: [56, 492, 830], stacked: false },
-  },
-  narrow: {
-    width: 720, height: 1180,
-    name: { x: 44, y: 128, size: 80, lead: 88, oneLine: false },
-    lines: { y: 290, size: 30, lead: 42 },
-    ship: { left: 280, waterline: 640, scale: 1.62 },
-    horizon: 560,
-    wake: { left: 28, centreDrop: 6, spread: 150, lane: 0 },
-    rail: { y: 850, label: 22, value: 30, columns: [44], stacked: true },
-  },
-}
+// andrewwilkinson.io DESIGN.md: night ground, bone ink, graphite, one ember accent. The page keeps
+// its night ground at every hour; the light drawing differs only in the sea, which keeps the day watch.
+const TONES = { ground: '#191d23', ink: '#eee9dd', shade: '#6f6a5f', muted: '#a3adba', line: '#47515f', ember: '#cbaa78' }
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const MONO = 0.6 // JetBrains Mono advance, in em
-const fit = (text: string, size: number, room: number, fallback?: string) => {
-  const max = Math.floor(room / (size * MONO))
-  if (text.length > max && fallback && fallback.length <= max) return fallback
+/** The first wording that fits, or the first one cut short. */
+const fit = (wordings: string[], size: number, room: number) => {
+  const max = Math.floor(room / (size * MONO)), text = wordings.find(wording => wording.length <= max) ?? wordings[0]!
   return text.length <= max ? text : `${text.slice(0, Math.max(1, max - 1)).trimEnd()}…`
 }
+const fx = (n: number) => String(Math.round(n * 10) / 10)
 
-/** Deterministic xorshift so every run draws the same sea. */
-function random(seed: number) {
-  let s = seed >>> 0 || 1
-  return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296 }
+/** The site's block lettering (site/block-type.ts), for the letters the two profiles' names use. */
+const GLYPHS: Record<string, string> = {
+  A: '.###.|#...#|#...#|#####|#...#|#...#|#...#', B: '####.|#...#|#...#|####.|#...#|#...#|####.',
+  D: '####.|#...#|#...#|#...#|#...#|#...#|####.', E: '#####|#....|#....|####.|#....|#....|#####',
+  G: '.####|#....|#....|#.###|#...#|#...#|.####', I: '###|.#.|.#.|.#.|.#.|.#.|###',
+  K: '#...#|#..#.|#.#..|##...|#.#..|#..#.|#...#', L: '#....|#....|#....|#....|#....|#....|#####',
+  N: '#...#|##..#|#.#.#|#.#.#|#..##|#...#|#...#', O: '.###.|#...#|#...#|#...#|#...#|#...#|.###.',
+  R: '####.|#...#|#...#|####.|#.#..|#..#.|#...#', S: '.####|#....|#....|.###.|....#|....#|####.',
+  W: '#...#|#...#|#...#|#.#.#|#.#.#|##.##|#...#', '.': '.|.|.|.|.|.|#',
 }
 
-type Voyage = {
-  ships: Ship[]; activity: Activity[]; lanes: string[]
-  start: string; end: string; commits: number
-  rail: { label: string; value: string; fallback?: string }[]
+/** A word in blocks: a square per pixel with a shaded edge under it, and a closing full stop in ember. */
+function blocks(word: string, x: number, y: number, size: number): string {
+  let face = '', side = '', stop = '', column = 0
+  for (const letter of word.toUpperCase()) {
+    const rows = GLYPHS[letter]?.split('|')
+    if (!rows) throw new Error(`no block letter for "${letter}"; copy it from the site's block-type.ts`)
+    rows.forEach((row, r) => [...row].forEach((pixel, c) => {
+      if (pixel !== '#') return
+      const square = (shift: number) => `M${fx(x + (column + c + shift) * size)} ${fx(y + (r + shift) * size)}h${fx(size * 0.92)}v${fx(size * 0.92)}h${fx(size * -0.92)}z`
+      if (letter === '.') stop += square(0); else face += square(0)
+      side += square(0.26)
+    }))
+    column += rows[0]!.length + 1
+  }
+  return `<path fill="${TONES.shade}" d="${side}"/><path fill="${TONES.ink}" d="${face}"/>${stop && `<path fill="${TONES.ember}" d="${stop}"/>`}`
 }
 
-function render(voyage: Voyage, layoutName: 'wide' | 'narrow', themeName: 'dark' | 'light', font: string, alt: string): string {
-  const L = LAYOUTS[layoutName], T = THEMES[themeName]
-  const { width: W, height: H } = L
-  const s = L.ship.scale
-  const pitch = layoutName === 'wide' ? 12 : 14
+/** A record on the water, as the site floats it. `scene.ts` places four; this says what each one is. */
+function float(slot: number, ship: Ship | undefined): string {
+  return `<g id="float${slot}">${ship ? `<use href="#buoy${ship.kind}${slot ? '' : 'L'}"/>` : ''}</g>`
+}
 
-  // The sea: one tiling row pattern per phase, drifting in alternating directions.
-  const period = W / 2
-  const rnd = random(0x9e3779b9)
-  const patterns: string[] = []
-  const PHASES = 5
-  for (let k = 0; k < PHASES; k++) {
-    let d = ''
-    for (let x = rnd() * 40; x < period - 12;) {
-      const length = Math.min((1 + Math.floor(rnd() ** 1.6 * 9)) * 7.2 - 2.5, period - x - 4)
-      if (length > 2) d += bar(x, (pitch - 1.6) / 2, length, 1.6)
-      x += length + (1 + Math.floor(rnd() * 7)) * 7.2
-    }
-    patterns.push(`<pattern id="sea${k}" width="${period}" height="${pitch}" patternUnits="userSpaceOnUse"><path d="${d}"/></pattern>`)
-  }
-  let sea = ''
-  const seaBottom = L.rail.y - 26
-  for (let row = 0, y = L.horizon; y + pitch <= seaBottom; row++, y += pitch) {
-    const depth = (y - L.horizon) / (seaBottom - L.horizon)
-    const above = y < L.ship.waterline
-    const opacity = (above ? 0.05 + depth * 0.16 : 0.14 + depth * 0.12) * (themeName === 'dark' ? 1.5 : 1)
-    sea += `<rect class="d${row % 2} s${row % 3}" x="${-period}" y="${y}" width="${W + 2 * period}" height="${pitch}" fill="url(#sea${row % PHASES})" fill-opacity="${fx(opacity * 100) / 100}" style="--y:${y}px"/>`
-  }
+type Voyage = { ships: Ship[]; latest: { when: string; titles: string[] }; count: string }
 
-  // The wake: one lane per project, fanning from the stern towards the horizon.
-  const stern = L.ship.left + 14 * s
-  const t0 = day(voyage.start), t1 = day(voyage.end)
-  const span = Math.max(1, t1 - t0)
-  const n = voyage.lanes.length
-  const place = (iso: string, lane: number) => {
-    const d = Math.min(1, Math.max(0, (t1 - day(iso)) / span))
-    const x = stern - 6 - d * (stern - 6 - L.wake.left)
-    // Lanes leave the stern together and open out behind it, below the waterline.
-    const top = L.ship.waterline + 5 + d * L.wake.centreDrop
-    const y = top + (n > 1 ? lane / (n - 1) : 0.5) * (4 + d * L.wake.spread)
-    return [x, y] as const
-  }
-  const perDay = (stern - 6 - L.wake.left) / span
-  let streaks = ''
-  for (const entry of voyage.activity) {
-    const lane = voyage.lanes.indexOf(entry.project)
-    if (lane < 0) continue
-    for (const [iso, commits] of Object.entries(entry.days)) {
-      if (day(iso) < t0 || day(iso) > t1) continue
-      const [x, y] = place(iso, lane)
-      const length = Math.min(Math.max(2, perDay * 2.2), 1.5 + 1.6 * Math.log2(1 + commits))
-      streaks += bar(x - length, y - 0.8, length, 1.6)
-    }
-  }
-  const ordered = [...voyage.ships].sort((a, b) => a.date.localeCompare(b.date))
-  let marks = ''
-  ordered.forEach((ship, index) => {
-    const lane = voyage.lanes.indexOf(ship.project)
-    if (lane < 0) return
-    const [x, y] = place(ship.date, lane)
-    const delay = fx(0.4 + (index / Math.max(1, ordered.length - 1)) * 2.6)
-    const latest = index === ordered.length - 1
-    const shape = ship.kind === 'milestone'
-      ? `${bar(x - 1, y - 16, 2, 16)}${bar(x - 5, y - 18, 10, 3.5)}${bar(x - 6, y - 2, 12, 4)}`
-      : bar(x - 5, y - 2, 10, 4)
-    marks += `<path class="m${latest ? ' latest' : ''}" style="animation-delay:${delay}s" d="${shape}"/>`
-  })
+function render(voyage: Voyage, layoutName: LayoutName, scene: string, font: string, alt: string): string {
+  const { width: W, height: H, name, lines, sea, strip } = LAYOUTS[layoutName]
+  const T = TONES
+  const words = CONFIG.name.map((word, i) => blocks(i === CONFIG.name.length - 1 ? `${word}.` : word, name.x, name.y + i * name.lead, name.size)).join('')
+  const said = CONFIG.lines.map((line, i) => `<text x="${name.x}" y="${lines.y + i * lines.lead}" fill="${T.ink}" font-size="${lines.size}">${escape(line)}</text>`).join('')
 
-  // The ship, engraved, on its backing so the sea does not show through the sails.
-  const ship = engraveShip()
-  const shipTransform = `translate(${fx(L.ship.left)} ${fx(L.ship.waterline - WATERLINE * s)}) scale(${s})`
-
-  // Type.
-  const N = L.name
-  const nameText = N.oneLine
-    ? `<text x="${N.x}" y="${N.y}" class="name" font-size="${N.size}">${escape(CONFIG.name.join(' '))}<tspan class="dot">.</tspan></text>`
-    : CONFIG.name.map((word, i) => `<text x="${N.x}" y="${N.y + i * N.lead}" class="name" font-size="${N.size}">${escape(word)}${i === CONFIG.name.length - 1 ? '<tspan class="dot">.</tspan>' : ''}</text>`).join('')
-  const lineText = CONFIG.lines.map((line, i) => `<text x="${N.x}" y="${L.lines.y + i * L.lines.lead}" class="line" font-size="${L.lines.size}">${escape(line)}</text>`).join('')
-
-  // The rail: what the drawing is made of, in words.
-  let rail = `<path class="rule" d="${bar(N.x, L.rail.y, W - 2 * N.x, 1)}"/>`
-  voyage.rail.forEach((item, i) => {
-    const x = L.rail.stacked ? N.x : L.rail.columns[i]!
-    const top = L.rail.stacked ? L.rail.y + 52 + i * (L.rail.label + L.rail.value + 40) : L.rail.y + 40
-    const room = L.rail.stacked ? W - 2 * N.x : (L.rail.columns[i + 1] ?? W - N.x) - x - 24
-    rail += `<text x="${x}" y="${top}" class="label" font-size="${L.rail.label}">${escape(item.label.toUpperCase())}</text>`
-    rail += `<text x="${x}" y="${top + L.rail.value + 12}" class="value" font-size="${L.rail.value}">${escape(fit(item.value, L.rail.value, room, item.fallback))}</text>`
-  })
-
-  const drift = (direction: number, seconds: number) => `{from{transform:translateX(${direction > 0 ? -period : 0}px)}to{transform:translateX(${direction > 0 ? 0 : -period}px)}}`
-  const css = `
-@font-face{font-family:'JBM';src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:100 800}
-text{font-family:'JBM','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
-.name{fill:${T.ink};font-weight:500;letter-spacing:-0.01em}
-.dot{fill:${T.ember}}
-.line{fill:${T.muted}}
-.label{fill:${T.muted};letter-spacing:0.08em}
-.value{fill:${T.ink}}
-.rule{fill:${T.line}}
-.sea{fill:${T.sea}}
-.ink{fill:${T.ink}}
-.ember{fill:${T.ember}}
-.backing{fill:${T.ground}}
-.streaks{fill:${T.wake};fill-opacity:.55}
-.m{fill:${T.ink}}
-@keyframes right${drift(1, 0)}
-@keyframes left${drift(-1, 0)}
-@keyframes heave{from{transform:translateY(-1.5px)}to{transform:translateY(2.5px)}}
-@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes glint{0%,70%,100%{opacity:1}85%{opacity:.35}}
-.d0{animation:right 140s linear infinite}
-.d1{animation:left 170s linear infinite}
-.s1{animation-duration:200s}.s2{animation-duration:110s}
-.ship{animation:heave 6.5s ease-in-out infinite alternate}
-.m{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-.m.latest{animation:rise .7s cubic-bezier(.2,.7,.2,1) both,glint 4s ease-in-out 4s infinite}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-`.trim()
+  // The strip along the foot, as on the site: when I last shipped, what it was, and how many are in the log.
+  const advance = strip.size * MONO, right = W - name.x
+  const text = (x: number, y: number, fill: string, value: string, end = false) => `<text x="${fx(x)}" y="${y}" fill="${fill}" font-size="${strip.size}"${end ? ' text-anchor="end"' : ''}>${escape(value)}</text>`
+  const { when, titles } = voyage.latest
+  const [first, second] = strip.rows as [number, number?]
+  const countWidth = voyage.count.length * advance
+  const titleAt = second ? name.x : name.x + (when.length + 2) * advance
+  const room = (second ? right : right - countWidth - 2 * advance) - titleAt
+  const foot = text(name.x, first, T.muted, when) + text(titleAt, second ?? first, T.ink, fit(titles, strip.size, room)) + text(right, first, T.muted, voyage.count, true)
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t d">
 <title id="t">${escape(CONFIG.name.join(' '))}</title>
 <desc id="d">${escape(alt)}</desc>
-<style>${css}</style>
-<defs>${patterns.join('')}<clipPath id="frame"><rect width="${W}" height="${H}" rx="12"/></clipPath></defs>
-<g clip-path="url(#frame)">
+<style>@font-face{font-family:'JBM';src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:100 800}
+text{font-family:'JBM','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}</style>
+<defs>${[0, 1, 2, 3].map(slot => float(slot, voyage.ships[slot])).join('')}</defs>
 <rect width="${W}" height="${H}" fill="${T.ground}"/>
-<g class="sea">${sea}</g>
-<path class="streaks" d="${streaks}"/>
-<g>${marks}</g>
-<g class="ship"><g transform="${shipTransform}"><path class="backing" d="${ship.backing}"/><path class="ink" d="${ship.ink}"/><path class="ember" d="${ship.ember}"/></g></g>
-${nameText}${lineText}
-${rail}
-</g>
+${scene}
+<rect y="${sea.bottom}" width="${W}" height="${H - sea.bottom}" fill="${T.ground}"/>
+<rect y="${sea.bottom}" width="${W}" height="3" fill="${T.line}"/>
+${words}${said}
+${foot}
 </svg>
 `
+}
+
+/** The sea and the ship, drawn by `scene.ts` and kept from the committed file. */
+function keptScene(file: string): string {
+  const path = join(ROOT, CONFIG.assets, file)
+  const scene = existsSync(path) && readFileSync(path, 'utf8').match(/^<g id="scene".*<\/g>$/m)?.[0]
+  if (!scene) throw new Error(`${file}: no <g id="scene">; run bun scripts/scene.ts first`)
+  return scene
 }
 
 // ---------------------------------------------------------------- README blocks
@@ -378,7 +203,7 @@ ${rail}
  */
 function guardAgainstShrinkage(ships: number) {
   const readme = readFileSync(join(ROOT, CONFIG.readme), 'utf8')
-  const previous = Number(readme.match(/drawn from ([\d,]+) ship records/)?.[1]?.replace(/,/g, '') ?? 0)
+  const previous = Number(readme.match(/([\d,]+) ships? (?:records|in the log)/)?.[1]?.replace(/,/g, '') ?? 0)
   if (previous && ships < previous * 0.9) throw new Error(`ship log shrank from ${previous} to ${ships} records; refusing to redraw`)
 }
 
@@ -407,12 +232,9 @@ async function main() {
   const shortTitle = latest.title.replace(/: (\d+ packs?) updated$/, ' · $1')
   guardAgainstShrinkage(mine.length)
   const voyage: Voyage = {
-    ships: mine, activity: work, lanes, start, end, commits,
-    rail: [
-      { label: `Latest ship · ${date(latest.date, false)}`, value: shortTitle, fallback: latest.project },
-      { label: 'Ship log', value: `${count(mine.length)} ships since ${date(start)}` },
-      { label: 'Labs commits, 180 days', value: count(commits) },
-    ],
+    ships: mine,
+    latest: { when: `Shipped ${date(latest.date)}`, titles: [latest.title, shortTitle, latest.project] },
+    count: `${count(mine.length)} ships logged`,
   }
   const alt = CONFIG.alt.replace('{ships}', count(mine.length)).replace('{commits}', count(commits))
     + ` Latest ship · ${date(latest.date)} · ${latest.title}.`
@@ -420,7 +242,8 @@ async function main() {
   const font = readFileSync(join(ROOT, CONFIG.assets, 'fonts/JetBrainsMono.woff2')).toString('base64')
   const files: Record<string, string> = {}
   for (const layout of ['wide', 'narrow'] as const) for (const theme of ['dark', 'light'] as const) {
-    files[`voyage-${layout}-${theme}.svg`] = render(voyage, layout, theme, font, alt)
+    const file = `voyage-${layout}-${theme}.svg`
+    files[file] = render(voyage, layout, keptScene(file), font, alt)
   }
   const src = (file: string) => `${CONFIG.assetBase}/${file}`
 

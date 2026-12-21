@@ -159,7 +159,8 @@ function render(voyage: Voyage, layoutName: LayoutName, scene: string, font: str
   const { width: W, height: H, name, lines, sea, strip } = LAYOUTS[layoutName]
   const T = TONES
   const words = CONFIG.name.map((word, i) => blocks(i === CONFIG.name.length - 1 ? `${word}.` : word, name.x, name.y + i * name.lead, name.size)).join('')
-  const said = CONFIG.lines.map((line, i) => `<text x="${name.x}" y="${lines.y + i * lines.lead}" fill="${T.ink}" font-size="${lines.size}">${escape(line)}</text>`).join('')
+  const lineSize = Math.min(lines.size, lines.room / (Math.max(...CONFIG.lines.map(line => line.length)) * MONO))
+  const said = CONFIG.lines.map((line, i) => `<text x="${name.x}" y="${lines.y + i * lines.lead}" fill="${T.ink}" font-size="${fx(lineSize)}">${escape(line)}</text>`).join('')
 
   // The strip along the foot, as on the site: when I last shipped, what it was, and how many are in the log.
   const advance = strip.size * MONO, right = W - name.x

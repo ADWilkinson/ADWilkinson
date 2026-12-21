@@ -6,7 +6,7 @@
  * its home page, the published figures in /metrics.json and public GitHub
  * repository data, then:
  *
- * - redraws the words, the latest ship and the four floats around the block
+ * - redraws the words and the four newest ships' floats around the block
  *   galleon in four SVGs (wide and narrow, dark and light);
  * - rewrites the `<!-- v:NAME -->...<!-- /v:NAME -->` blocks in the README.
  *
@@ -36,7 +36,7 @@ type Config = {
   assets: string
   /** That directory as the README links it (relative paths render on GitHub profiles). */
   assetBase: string
-  /** Alt text for the drawing. `{ships}` and `{commits}` are filled in. */
+  /** Alt text for the drawing. */
   alt: string
   /** How many recent ships the README log lists. */
   logCount: number
@@ -109,15 +109,10 @@ const count = (n: number) => n.toLocaleString('en-GB')
 
 // andrewwilkinson.io DESIGN.md: night ground, bone ink, graphite, one ember accent. The page keeps
 // its night ground at every hour; the light drawing differs only in the sea, which keeps the day watch.
-const TONES = { ground: '#191d23', ink: '#eee9dd', shade: '#6f6a5f', muted: '#a3adba', line: '#47515f', ember: '#cbaa78' }
+const TONES = { ground: '#191d23', ink: '#eee9dd', shade: '#6f6a5f', ember: '#cbaa78' }
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const MONO = 0.6 // JetBrains Mono advance, in em
-/** The first wording that fits, or the first one cut short. */
-const fit = (wordings: string[], size: number, room: number) => {
-  const max = Math.floor(room / (size * MONO)), text = wordings.find(wording => wording.length <= max) ?? wordings[0]!
-  return text.length <= max ? text : `${text.slice(0, Math.max(1, max - 1)).trimEnd()}…`
-}
 const fx = (n: number) => String(Math.round(n * 10) / 10)
 
 /** The site's block lettering (site/block-type.ts), for the letters the two profiles' names use. */
@@ -153,37 +148,22 @@ function float(slot: number, ship: Ship | undefined): string {
   return `<g id="float${slot}">${ship ? `<use href="#buoy${ship.kind}${slot ? '' : 'L'}"/>` : ''}</g>`
 }
 
-type Voyage = { ships: Ship[]; latest: { when: string; titles: string[] }; count: string }
-
-function render(voyage: Voyage, layoutName: LayoutName, scene: string, font: string, alt: string): string {
-  const { width: W, height: H, name, lines, sea, strip } = LAYOUTS[layoutName]
+function render(ships: Ship[], layoutName: LayoutName, scene: string, font: string, alt: string): string {
+  const { width: W, height: H, name, lines } = LAYOUTS[layoutName]
   const T = TONES
   const words = CONFIG.name.map((word, i) => blocks(i === CONFIG.name.length - 1 ? `${word}.` : word, name.x, name.y + i * name.lead, name.size)).join('')
   const lineSize = Math.min(lines.size, lines.room / (Math.max(...CONFIG.lines.map(line => line.length)) * MONO))
   const said = CONFIG.lines.map((line, i) => `<text x="${name.x}" y="${lines.y + i * lines.lead}" fill="${T.ink}" font-size="${fx(lineSize)}">${escape(line)}</text>`).join('')
-
-  // The strip along the foot, as on the site: when I last shipped, what it was, and how many are in the log.
-  const advance = strip.size * MONO, right = W - name.x
-  const text = (x: number, y: number, fill: string, value: string, end = false) => `<text x="${fx(x)}" y="${y}" fill="${fill}" font-size="${strip.size}"${end ? ' text-anchor="end"' : ''}>${escape(value)}</text>`
-  const { when, titles } = voyage.latest
-  const [first, second] = strip.rows as [number, number?]
-  const countWidth = voyage.count.length * advance
-  const titleAt = second ? name.x : name.x + (when.length + 2) * advance
-  const room = (second ? right : right - countWidth - 2 * advance) - titleAt
-  const foot = text(name.x, first, T.muted, when) + text(titleAt, second ?? first, T.ink, fit(titles, strip.size, room)) + text(right, first, T.muted, voyage.count, true)
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t d">
 <title id="t">${escape(CONFIG.name.join(' '))}</title>
 <desc id="d">${escape(alt)}</desc>
 <style>@font-face{font-family:'JBM';src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:100 800}
 text{font-family:'JBM','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}</style>
-<defs>${[0, 1, 2, 3].map(slot => float(slot, voyage.ships[slot])).join('')}</defs>
+<defs>${[0, 1, 2, 3].map(slot => float(slot, ships[slot])).join('')}</defs>
 <rect width="${W}" height="${H}" fill="${T.ground}"/>
 ${scene}
-<rect y="${sea.bottom}" width="${W}" height="${H - sea.bottom}" fill="${T.ground}"/>
-<rect y="${sea.bottom}" width="${W}" height="3" fill="${T.line}"/>
 ${words}${said}
-${foot}
 </svg>
 `
 }
@@ -197,16 +177,6 @@ function keptScene(file: string): string {
 }
 
 // ---------------------------------------------------------------- README blocks
-
-/**
- * The ship log only grows. A sharp drop against the committed drawing means a
- * broken or truncated source, so stop rather than publish a thinner profile.
- */
-function guardAgainstShrinkage(ships: number) {
-  const readme = readFileSync(join(ROOT, CONFIG.readme), 'utf8')
-  const previous = Number(readme.match(/([\d,]+) ships? (?:records|in the log)/)?.[1]?.replace(/,/g, '') ?? 0)
-  if (previous && ships < previous * 0.9) throw new Error(`ship log shrank from ${previous} to ${ships} records; refusing to redraw`)
-}
 
 /** Ship titles come from the site; keep them from breaking a Markdown link. */
 const linkText = (text: string) => text.replace(/\s+/g, ' ').replace(/([\[\]\\])/g, '\\$1')
@@ -229,22 +199,13 @@ async function main() {
   const commits = work.reduce((sum, a) => sum + Object.values(a.days).reduce((x, y) => x + y, 0), 0)
   if (!commits) throw new Error('home page: no commits on the configured lanes')
   const latest = mine[0]!
-  // Keep the whole title in the image description. A long milestone can use its project on the drawing.
-  const shortTitle = latest.title.replace(/: (\d+ packs?) updated$/, ' · $1')
-  guardAgainstShrinkage(mine.length)
-  const voyage: Voyage = {
-    ships: mine,
-    latest: { when: `Shipped ${date(latest.date)}`, titles: [latest.title, shortTitle, latest.project] },
-    count: `${count(mine.length)} ships logged`,
-  }
-  const alt = CONFIG.alt.replace('{ships}', count(mine.length)).replace('{commits}', count(commits))
-    + ` Latest ship · ${date(latest.date)} · ${latest.title}.`
+  const alt = CONFIG.alt
 
   const font = readFileSync(join(ROOT, CONFIG.assets, 'fonts/JetBrainsMono.woff2')).toString('base64')
   const files: Record<string, string> = {}
   for (const layout of ['wide', 'narrow'] as const) for (const theme of ['dark', 'light'] as const) {
     const file = `voyage-${layout}-${theme}.svg`
-    files[file] = render(voyage, layout, keptScene(file), font, alt)
+    files[file] = render(mine, layout, keptScene(file), font, alt)
   }
   const src = (file: string) => `${CONFIG.assetBase}/${file}`
 

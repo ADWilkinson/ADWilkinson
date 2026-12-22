@@ -14,7 +14,7 @@ I run [Galleon Labs](https://github.com/galleonlabs) in London.
 - **[tokensto.cash](https://tokensto.cash/)** lets you sell spare AI tokens for USDC. <!-- v:fig:tokenstocash-tokens -->814M+<!-- /v:fig:tokenstocash-tokens --> tokens sold by <!-- v:asof:tokenstocash-tokens -->Oct 2026<!-- /v:asof:tokenstocash-tokens -->.
 - **Know London** covers local picks for coffee, pubs and walks in [Fulham](https://knowfulham.com/), [Chelsea](https://knowchelsea.com/), [Notting Hill](https://knownottinghill.com/) and [Kensington](https://knowkensington.com/).
 - **[Letter of Marque](https://letterofmarque.xyz/)** is my fund on Hyperliquid. An agent chooses the trades and publishes its reasoning alongside the live book.
-- **[Broadside](https://broadside.fun/)** is my pirate game. Twenty captains, a closing ring and five minutes to be the last ship afloat.
+- **[Broadside](https://broadside.fun/)** is my pirate game. One sea that never resets, sailed by people and AI captains with the same ships, guns and prices.
 
 ### Open source
 
